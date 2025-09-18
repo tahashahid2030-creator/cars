@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cars | Torque X Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0b0b;
+      --bg-light: #181818;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --gray: #b0b0b0;
+      --font: 'Outfit', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+   
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.9; 
+    }
+
+    
+    header {
+      background: rgba(24, 24, 24, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .site-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #c69c28;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(24, 24, 24, 0.9);
+        width: 100%;
+        margin-top: 1rem;
+        padding: 1rem 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .btn-primary {
+        margin-top: 1rem;
+        display: inline-block;
+      }
+
+      header {
+        flex-wrap: wrap;
+      }
+    }
+
+    
+    .content-section {
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .content-section h2 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .car-item {
+      background: rgba(24, 24, 24, 0.85);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(5px);
+    }
+
+    .car-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .car-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .car-item h4 {
+      padding: 1rem 1rem 0.5rem;
+      color: var(--gold);
+    }
+
+    .car-item p {
+      padding: 0 1rem 1rem;
+      color: var(--gray);
+      flex-grow: 1;
+    }
+
+    .btn-buy {
+      display: inline-block;
+      margin: 0 1rem 1.5rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--gold);
+      color: var(--bg-dark);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-buy:hover {
+      background-color: #c69c28;
+    }
+
+    footer {
+      background: rgba(17, 17, 17, 0.9);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <video autoplay muted loop class="video-bg">
+    <source src="Lamborghini Aventador S Edit [4K] _ Dead Inside (Slowed)(4K_60FPS).webm" type="video/mp4">
+  </video>
+
+  <header>
+    <div class="site-logo">Torque X</div>
+    <div class="menu-toggle" id="mobile-menu-toggle">&#9776;</div>
+    <nav id="main-nav">
+      <a href="index2.html">Home</a>
+      <a href="cars.html">Cars</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="#" class="btn-primary">Get Started</a>
+  </header>
+
+  <section class="content-section">
+    <h2>Browse Our Premium Cars</h2>
+    <p style="color: var(--gray); max-width: 700px; margin: auto;">
+      Explore and buy your dream car from our exclusive luxury collection. Each vehicle is certified and comes with premium after-sales support.
+    </p>
+
+    <div class="cars-grid">
+      <div class="car-item">
+        <img src="https://images.hdqwalls.com/wallpapers/lamborghini-huracan-evo-black-4k-so.jpg" alt="Lamborghini">
+        <h4>Lamborghini Huracán Evo</h4>
+        <p>Price: $250,000<br>Top Speed: 325 km/h</p>
+        <a href="#" class="btn-buy">Buy Now</a>
+      </div>
+      <div class="car-item">
+        <img src="https://images.timesdrive.in/photo/msid-151014568,thumbsize-388210,width-560,height-250,false/151014568.jpg" alt="Range Rover">
+        <h4>Range Rover Sport</h4>
+        <p>Price: $110,000<br>Top Speed: 250 km/h</p>
+        <a href="#" class="btn-buy">Buy Now</a>
+      </div>
+      <div class="car-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOmsf5XWm6Q2BYbgAP-BVcYdbCXmprgT1Lkg&s" alt="Mercedes">
+        <h4>Mercedes-Benz S-Class</h4>
+        <p>Price: $140,000<br>Top Speed: 290 km/h</p>
+        <a href="#" class="btn-buy">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Torque X Motors. All rights reserved.
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const navMenu = document.getElementById('main-nav');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>

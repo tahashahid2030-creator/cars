@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Torque X Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0b0b;
+      --bg-light: #181818;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --gray: #b0b0b0;
+      --font: 'Outfit', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-dark);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--bg-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn {
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #c69c28;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: fadeUp 1s ease forwards;
+      color: #1e1e1e;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-dark {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-dark:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .content-section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .content-section h2 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: var(--bg-light);
+      padding: 2rem;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .feature-card h3 {
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .car-item {
+      background: var(--bg-light);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .car-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .car-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .car-item h4 {
+      padding: 1rem;
+      color: var(--gold);
+    }
+
+    .testimonial-box {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 300px;
+      color: var(--gray);
+      margin: auto;
+    }
+
+    .fcta {
+      background: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d')
+        center/cover no-repeat;
+      padding: 6rem 10%;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .fcta h2 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background-color: transparent;
+      color: var(--gray);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+
+    #btn-bactop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--gold);
+      color: var(--bg-dark);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      z-index: 200;
+      font-size: 1.2rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: var(--bg-dark);
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-buttons a {
+        width: 80%;
+        text-align: center;
+      }
+
+      .btn {
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .site-logo {
+        font-size: 1.5rem;
+      }
+
+      footer {
+        font-size: 0.8rem;
+      }
+
+      .fcta h2 {
+        font-size: 2rem;
+      }
+
+      .hero-buttons {
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="site-logo">Torque X</div>
+    <nav id="main-nav">
+      <a href="index2.html">Home</a>
+      <a href="cars.html">Cars</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="menu-toggle" id="mobile-menu-toggle">&#9776;</div>
+    <a href="#" class="btn">Get Started</a>
+  </header>
+
+  <section class="hero-section">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="Symbol of Old Money - The Most Luxurious Rolls-Royce Phantom VIII Series II EWB (4K Cinematic)(4K_60FPS).webm" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="hero-content">
+      <h1>Luxury Cars. Unmatched Performance.</h1>
+      <p>Experience premium driving like never before. Torque X Motors delivers excellence.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn">Explore Now</a>
+        <a href="#" class="btn btn-dark">Schedule Drive</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="content-section">
+    <h2>Why Choose Torque X</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Premium Quality</h3>
+        <p>We only deal in top-tier luxury vehicles that meet our strict performance standards.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Certified Vehicles</h3>
+        <p>Each car is inspected and certified to deliver the highest quality and safety.</p>
+      </div>
+      <div class="feature-card">
+        <h3>VIP Experience</h3>
+        <p>Enjoy personalized service, luxury lounges, and red carpet test drives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Featured Cars</h2>
+    <div class="cars-grid">
+      <div class="car-item">
+        <img src="https://images.hdqwalls.com/wallpapers/lamborghini-huracan-evo-black-4k-so.jpg" alt="Sports Car">
+        <h4>Lamborghini Huracán Evo</h4>
+      </div>
+      <div class="car-item">
+        <img src="https://images.timesdrive.in/photo/msid-151014568,thumbsize-388210,width-560,height-250,false/151014568.jpg" alt="Luxury SUV">
+        <h4>Range Rover Sport</h4>
+      </div>
+      <div class="car-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOmsf5XWm6Q2BYbgAP-BVcYdbCXmprgT1Lkg&s" alt="Sedan">
+        <h4>Mercedes-Benz S-Class</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial-box">
+      “Buying from Torque X was a dream. The staff treated me like royalty and the car is incredible.”<br>
+      — Ahsan Malik, Karachi
+    </div>
+  </section>
+
+  <section class="fcta">
+    <h2>Start Your Journey with Torque X</h2>
+    <p>Your dream luxury car awaits. Browse now and drive into greatness.</p>
+    <div class="cta-btns" style="justify-content: center; margin-top: 2rem;">
+      <a href="#" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Torque X Motors. All rights reserved.
+  </footer>
+
+  <button id="btn-bactop">↑</button>
+
+  <script>
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const navMenu = document.getElementById('main-nav');
+    const backToTop = document.getElementById('btn-bactop');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.style.display = 'block';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Torque X Motors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("bqxGS8tcWqwhW1enj");
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-dark: #0b0b0b;
+      --bg-light: #181818;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --gray: #b0b0b0;
+      --font: 'Outfit', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.65);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(24, 24, 24, 0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    #main-nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    #main-nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #c69c28;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .contact-section {
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-section h2 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .form-contact {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(24, 24, 24, 0.9);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+      margin-top: 2rem;
+    }
+
+    .form-contact input,
+    .form-contact textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      background: #121212;
+      border: 1px solid #333;
+      color: var(--white);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-contact input::placeholder,
+    .form-contact textarea::placeholder {
+      color: #888;
+    }
+
+    .form-contact button {
+      background: var(--gold);
+      color: var(--bg-dark);
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-contact button:hover {
+      background: #c69c28;
+    }
+
+    .contact-info {
+      color: var(--gray);
+      margin-top: 2rem;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: rgba(17, 17, 17, 0.9);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--gray);
+      position: relative;
+      z-index: 2;
+    }
+
+    
+    @media (max-width: 1024px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #main-nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        padding: 1rem;
+        border-radius: 8px;
+        width: 200px;
+      }
+
+      #main-nav.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="Rolls Royce Ghost _ Exclusive Edit 👻(4K_60FPS).webm" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="site-logo">Torque X</div>
+    <nav id="main-nav">
+      <a href="index2.html">Home</a>
+      <a href="cars.html">Cars</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="menu-toggle" id="mobile-menu-toggle">&#9776;</div>
+    <a href="#" class="btn-primary">Get Started</a>
+  </header>
+
+  <section class="contact-section">
+    <h2>Contact Torque X Motors</h2>
+    <p class="contact-info">We're here to help. Send us a message and we’ll get back to you within 24 hours.</p>
+
+    <form id="contact-form" class="form-contact">
+      <input type="text" name="user_name" placeholder="Your Name" required />
+      <input type="email" name="user_email" placeholder="Your Email" required />
+      <input type="text" name="subject" placeholder="Subject" />
+      <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <p>Email: contact@torquexmotors.com</p>
+      <p>Phone: +92 320 2797138</p>
+      <p>Location: DHA Phase 8, Karachi, Pakistan</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Torque X Motors. All rights reserved.
+  </footer>
+
+  <script>
+    // sir EmailJS Sender under testing ha abhi 
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm("service_y4r6klo", "template_9xcpgcu", this)
+        .then(function(response) {
+          alert("Thank you! Your message has been sent.");
+          document.getElementById("contact-form").reset();
+        }, function(error) {
+          alert("Failed to send message. Please try again later.");
+        });
+    });
+
+    
+    const menuToggle = document.getElementById("mobile-menu-toggle");
+    const navMenu = document.getElementById("main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
